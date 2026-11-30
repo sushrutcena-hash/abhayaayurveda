@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Abhaya Vaidya | Abhaya Labs</title>
+<meta name="description" content="Privacy Policy for Abhaya Vaidya (Vaidya.OS) clinical documentation app by Abhaya Labs.">
+<link rel="canonical" href="https://www.abhayaayurveda.com/privacy-policy.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0b3d2e;--accent:#0b6e4f;--bg:#fff;--muted:#555;--border:#e0e0e0}
+*{box-sizing:border-box}
+body{font-family:'Inter',sans-serif;line-height:1.7;color:#1a1a1a;background:var(--bg);margin:0;padding:0}
+.container{max-width:800px;margin:0 auto;padding:40px 20px}
+h1{font-family:'DM Serif Display',serif;color:var(--green);font-size:2em;margin-bottom:10px}
+h2{font-family:'DM Serif Display',serif;color:var(--green);font-size:1.3em;margin-top:30px;border-bottom:2px solid var(--border);padding-bottom:5px}
+h3{color:var(--green);font-size:1.1em;margin-top:20px}
+p,li{font-size:1em}
+ul,ol{padding-left:25px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{background:#f4f7f5;padding:15px;border-radius:8px;margin-bottom:25px;font-size:.95em}
+.meta strong{color:var(--green)}
+.footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:.9em;color:var(--muted);text-align:center}
+@media(max-width:600px){.container{padding:20px 15px}h1{font-size:1.6em}h2{font-size:1.15em}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Privacy Policy — Abhaya Vaidya (Vaidya.OS)</h1>
+<div class="meta">
+<p><strong>Legal Version:</strong> 1.0<br>
+<strong>Publisher:</strong> Abhaya Labs<br>
+<strong>App Name:</strong> Abhaya Vaidya (Vaidya.OS)<br>
+<strong>Target Market:</strong> India<br>
+<strong>Website:</strong> <a href="https://www.abhayaayurveda.com">https://www.abhayaayurveda.com</a><br>
+<strong>Privacy Policy URL:</strong> https://www.abhayaayurveda.com/privacy-policy.html<br>
+<strong>Support & Privacy Contact:</strong> <a href="mailto:abhayalabs@abhayaayurveda.com">abhayalabs@abhayaayurveda.com</a></p>
+</div>
+
+<h2>1. Who We Are</h2>
+<p>Abhaya Vaidya (Vaidya.OS) is an offline-first Android clinical documentation and clinic management application published by <strong>Abhaya Labs</strong> for Ayurveda practitioners and clinics in <strong>India</strong>.</p>
+<p>Abhaya Labs acts strictly as a <strong>software provider</strong>. We do not operate a cloud electronic medical record (EMR) service, do not host patient databases, and do not access, view, collect, or process patient records entered into the app.</p>
+<p>Under India's <strong>Digital Personal Data Protection Act, 2023 (DPDP Act 2023)</strong>, the treating practitioner or clinic using Abhaya Vaidya is the <strong>Data Fiduciary</strong> for all personal and health data recorded in the application.</p>
+
+<h2>2. What Data Is Recorded in the App</h2>
+<p>Abhaya Vaidya does not collect personal or clinical data on Abhaya Labs servers. All information is entered directly by the practitioner and stored locally on the practitioner's Android device:</p>
+<ul>
+<li><strong>Patient Records:</strong> Name, gender, date of birth or age, WhatsApp/phone number, email address, residential address, and optional foreign-national identification fields.</li>
+<li><strong>Clinical & Consultation Records:</strong> Consultation dates, Ayurvedic assessment fields (Roga/diagnosis, Dosha, Dushya, Srotas, Agni, Samprapti, Nidana, Lakshana, Pathya, Apathya, investigations, clinical advice), vitals, prescribed medicines, follow-up dates, and auto-saved consultation drafts.</li>
+<li><strong>Medical Certificates:</strong> Editable certificate details created by the treating practitioner, including clinical summary, rest/fitness instructions, doctor registration number, and encrypted PDF copies.</li>
+<li><strong>Clinic Administration Records:</strong> Pharmacy inventory, stock levels, pricing, billing, payment statuses, expenses, and local clinical autocomplete terms.</li>
+<li><strong>Practitioner Account & App Settings:</strong> Local practitioner username, salted password hash, hashed security answers, doctor profile, clinic details, optional clinic logo, optional 4-digit PIN hash, app preferences, last backup timestamp, and versioned legal consent acceptance record.</li>
+<li><strong>Local Audit Log:</strong> On-device, append-only medico-legal audit trail recording creation, edits, archiving, and backup restore actions.</li>
+</ul>
+
+<h2>3. Where Your Data Lives and How It Is Protected</h2>
+<p>All clinic and patient data lives <strong>exclusively on the doctor's Android device</strong>:</p>
+<ul>
+<li><strong>Encrypted Local Database:</strong> Clinical, pharmacy, billing, practitioner, and audit tables stored in a local Room SQLite database encrypted at rest using <strong>SQLCipher</strong>. Encryption key (256-bit DEK) wrapped using Android Keystore AES-256-GCM master key.</li>
+<li><strong>Encrypted Medical Certificate PDFs:</strong> Saved certificate PDFs encrypted at rest using AES-256-GCM with Android Keystore-wrapped key. Short-lived decrypted copies in private cache only during preview/print/share; stale temp files auto-deleted.</li>
+<li><strong>No Automatic OS Cloud Backup:</strong> App sets <code>android:allowBackup="false"</code> and excludes databases, preferences, encryption keys, and certificate files from Android Auto Backup, Google Drive auto backup, and device-to-device transfer.</li>
+<li><strong>Optional Local App Lock:</strong> Practitioners may enable biometric/device lock or local 4-digit clinic PIN (salted hash, lockout after repeated failures).</li>
+</ul>
+
+<h2>4. What Leaves the Device</h2>
+<p><strong>Nothing leaves the device automatically.</strong> Data leaves only when the practitioner explicitly initiates:</p>
+<ol>
+<li><strong>Doctor-Initiated Prescription or Certificate Sharing & Printing:</strong> App generates PDF and passes via FileProvider or system intents to WhatsApp, email, share sheet, or Print service. External app's own privacy policy applies once shared.</li>
+<li><strong>Doctor-Initiated Encrypted Vault Backup (<code>.vad</code>):</strong> App creates password-encrypted <code>.vad</code> file (PBKDF2WithHmacSHA256, 100,000 iterations, AES-256-GCM) saved via Storage Access Framework to doctor-chosen destination (local storage or doctor's own Google Drive). Abhaya Labs never sees the file or password.</li>
+<li><strong>Opening Online Legal or Support Links:</strong> Tapping Privacy/Terms/Support opens browser or email app. No patient/clinic records transmitted. Offline, bundled legal summaries display without network call.</li>
+</ol>
+
+<h2>5. No Analytics, Ads, or Third-Party Tracking</h2>
+<p>Abhaya Vaidya contains:</p>
+<ul>
+<li><strong>No</strong> analytics SDKs</li>
+<li><strong>No</strong> advertising SDKs or ad tracking</li>
+<li><strong>No</strong> Firebase services</li>
+<li><strong>No</strong> third-party crash-reporting SDKs</li>
+<li><strong>No</strong> third-party backend servers or cloud telemetry</li>
+</ul>
+<p>App requests only minimal Android permissions:</p>
+<ul>
+<li><code>POST_NOTIFICATIONS</code> (optional, local follow-up reminders)</li>
+<li><code>ACCESS_NETWORK_STATE</code> (detect offline for bundled legal summaries)</li>
+</ul>
+<p>App does not declare <code>INTERNET</code> permission and does not request camera, location, microphone, contacts, or broad storage permissions. Clinic logo selection uses Android's zero-permission Photo Picker.</p>
+
+<h2>6. Children's Privacy</h2>
+<p>Abhaya Vaidya is a professional clinical documentation tool intended solely for adult, licensed Ayurveda practitioners and clinic personnel in India. It is <strong>not a patient-facing application</strong> and is <strong>not intended for use by individuals under 18 years of age</strong>.</p>
+<p>Where a practitioner records clinical information regarding a minor patient, the practitioner/clinic—as the <strong>Data Fiduciary</strong> under Section 9 of the <strong>DPDP Act 2023</strong>—is solely responsible for obtaining verifiable consent from the child's parent or lawful guardian and safeguarding the child's personal data.</p>
+
+<h2>7. Data Retention and Deletion</h2>
+<ul>
+<li><strong>No Server-Side Retention:</strong> Abhaya Labs operates no server or cloud storage; retains <strong>zero</strong> copies of patient, clinical, or financial records.</li>
+<li><strong>On-Device Retention & Archiving:</strong> Data remains on practitioner's device as long as retained. Deletions are archived (soft-deleted) locally with metadata and logged in append-only audit log for medico-legal traceability.</li>
+<li><strong>Complete Deletion:</strong> Practitioner can permanently remove all local data by clearing app storage in Android Settings or uninstalling. Encrypted <code>.vad</code> backups must be deleted separately from storage locations.</li>
+</ul>
+
+<h2>8. Your Rights (and Patient Rights Under the DPDP Act 2023)</h2>
+<p>Under India's <strong>DPDP Act 2023</strong>, patients (Data Principals) have rights including access, correction, erasure/deletion where applicable, and grievance redressal.</p>
+<p>Because Abhaya Labs has <strong>no access</strong> to data stored on a clinic's device:</p>
+<ul>
+<li><strong>Patients</strong> must submit requests directly to their <strong>treating doctor or clinic</strong> (Data Fiduciary).</li>
+<li><strong>Practitioners</strong> have full, direct on-device control to view, edit, archive, export, or permanently remove clinic data.</li>
+</ul>
+
+<h2>9. Changes to This Privacy Policy</h2>
+<p>Abhaya Labs may update this Privacy Policy from time to time. Current version published at:</p>
+<p><a href="https://www.abhayaayurveda.com/privacy-policy.html">https://www.abhayaayurveda.com/privacy-policy.html</a></p>
+<p>Whenever a material update occurs, Abhaya Labs will increment the in-app <strong>Legal Version</strong> (currently <strong>v1.0</strong>). Upon updating the app, practitioners will be shown updated terms and required to review and re-accept before continuing.</p>
+
+<h2>10. Contact Us</h2>
+<ul>
+<li><strong>Publisher:</strong> Abhaya Labs</li>
+<li><strong>Email:</strong> <a href="mailto:abhayalabs@abhayaayurveda.com">abhayalabs@abhayaayurveda.com</a></li>
+<li><strong>Website:</strong> <a href="https://www.abhayaayurveda.com">https://www.abhayaayurveda.com</a></li>
+</ul>
+
+<h2>11. Governing Law</h2>
+<p>This Privacy Policy is governed by and construed in accordance with the <strong>laws of India</strong>, including the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act 2023)</strong> and applicable Indian information technology regulations.</p>
+
+<div class="footer">
+<p>© 2026 Abhaya Labs. All rights reserved. | <a href="/">Back to Abhaya Ayurveda</a></p>
+</div>
+</div>
+</body>
+</html>
